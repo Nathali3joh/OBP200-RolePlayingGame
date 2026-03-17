@@ -3,7 +3,7 @@ namespace OBP200_RolePlayingGame;
 /* index: 0 Name, 1 Class, 2 HP, 3 MaxHP, 4 ATK, 5 DEF, 6 GOLD, 7 XP, 8 LEVEL, 9 POTIONS, 10 INVENTORY (semicolon-sep)
 static string[] Player = new string[11];*/
 
-public abstract class Player
+public abstract class Player : IAttack, IDefence
 {
     // private, public eller protected? 
     public string Name { get; private set; }  
@@ -12,10 +12,34 @@ public abstract class Player
     public int Attack { get; private set; }
     public int Defence { get; private set; }
     public int Gold { get; private set; }
-    //public int XP { get; private set; }  finns i listan player men inte som startvärde för de olika spelarna..Men när listan fylls..
+    public int XP { get; private set; } // finns i listan player men inte som startvärde för de olika spelarna..Men när listan fylls..
     public int Potions { get; private set; }
     public List<string> Inventory { get; private set; }
 
+    public Player(string name, int hp, int maxhp, int attack, int defence, int gold, int xp, int potions,  List<string> inventory)
+    {
+        Name = name;
+        Hp = hp;
+        MaxHp = maxhp;
+        Attack = attack;
+        Defence = defence;
+        Gold = gold;
+        XP = xp;
+        Potions = potions;
+        Inventory = inventory;
+    }
+
+   /* void IDefence.Defence()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void Attack()
+    {
+        throw new NotImplementedException();  behövs dessa här iom att de ska defineras i subklasserna? 
+        eller ska klasserna själva implementera interface?
+    }*/
+   
     public virtual void TryRunAway()
     {
        /* static bool TryRunAway()
