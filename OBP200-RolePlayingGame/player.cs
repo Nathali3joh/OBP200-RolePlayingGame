@@ -12,11 +12,31 @@ public abstract class Player
     public int Atk { get; private set; }
     public int Def { get; private set; }
     public int Gold { get; private set; }
-    public int XP { get; private set; }
+    //public int XP { get; private set; }  finns i listan player men inte som startvärde för de olika spelarna..
     public int Potions { get; private set; }
     public List<string> Inventory { get; private set; }
+
+    public virtual void TryRunAway()
+    {
+       /* static bool TryRunAway()
+        {
+            // Flyktschans baserad på karaktärsklass
+            string cls = Player[1] ?? "Warrior";
+            double chance = 0.25;
+            if (cls == "Rogue") chance = 0.5;
+            if (cls == "Mage") chance = 0.35;
+            return Rng.NextDouble() < chance;*/
+        }
+   /* static void ShowStatus()
+    {
+        Console.WriteLine($"[{Player[0]} | {Player[1]}]  HP {Player[2]}/{Player[3]}  ATK {Player[4]}  DEF {Player[5]}  LVL {Player[8]}  XP {Player[7]}  Guld {Player[6]}  Drycker {Player[9]}");
+        var inv = (Player[10] ?? "");
+        if (!string.IsNullOrWhiteSpace(inv))
+        {
+            Console.WriteLine($"Väska: {inv}");
+        }
+    }*/
+    }
     
     
     
-   
-}
