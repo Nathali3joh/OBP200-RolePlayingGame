@@ -7,10 +7,10 @@ public class Warrior : Player
    public string Name {get; private set;}
    public int Hp = 40;
    public int MaxHp = 40;
-   public int Atk = 7;
-   public int Def = 5;
+   public int Attack = 7;
+   public int Defence = 5;
    public int Gold = 15;
-   // public int XP = 0; ?
+   public int XP = 0; 
    public int Potions = 2;
    
    

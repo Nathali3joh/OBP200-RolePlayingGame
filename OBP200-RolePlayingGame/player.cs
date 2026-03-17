@@ -9,10 +9,10 @@ public abstract class Player
     public string Name { get; private set; }  
     public int Hp { get; private set; }
     public int MaxHp { get; private set; }
-    public int Atk { get; private set; }
-    public int Def { get; private set; }
+    public int Attack { get; private set; }
+    public int Defence { get; private set; }
     public int Gold { get; private set; }
-    //public int XP { get; private set; }  finns i listan player men inte som startvärde för de olika spelarna..
+    //public int XP { get; private set; }  finns i listan player men inte som startvärde för de olika spelarna..Men när listan fylls..
     public int Potions { get; private set; }
     public List<string> Inventory { get; private set; }
 
