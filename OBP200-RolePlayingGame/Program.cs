@@ -73,7 +73,7 @@ class Program
 
         Console.WriteLine("Välj klass: 1) Warrior  2) Mage  3) Rogue");
         Console.Write("Val: ");
-        var k = (Console.ReadLine() ?? "").Trim();
+        var choice = (Console.ReadLine() ?? "").Trim();
 
         string cls = "Warrior";
         int hp = 0, maxhp = 0, atk = 0, def = 0;
@@ -81,13 +81,14 @@ class Program
         
         List<Player> spelare = []; //Tillägg
         
-        switch (k)
+        switch (choice)
         {
             case "1": // Warrior: tankig
                /* cls = "Warrior";
                 maxhp = 40; hp = 40; atk = 7; def = 5; potions = 2; gold = 15;*/
-               var War = new Warrior(); // får inte detta attg fungera 
+               var War = new Warrior(); // får inte detta att 
                spelare.Add(War);
+               War.ShowStatusPlayer();
                
                
                break;

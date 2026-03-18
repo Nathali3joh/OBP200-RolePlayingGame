@@ -41,7 +41,7 @@ public abstract class Player : IAttack, IDefence
         Console.WriteLine($"Namn: {Name} Health: {Health} / Maxhealth{Maxhealth} Attack {Attack}  Defence {Defence} Gold {Gold} XP {XP} level {Level} Potions: {Potions}");
         foreach (var item in Inventory)
         {
-            Console.Write(item",");
+            Console.Write(item + ",");
         }
     }
 
