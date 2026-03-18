@@ -17,7 +17,7 @@ public abstract class Player
     public int Potions { get; private set; }
     public List<string> Inventory { get; private set; }
 
-    public Player(string name, string klass, int hp, int maxhp, int attack, int defence, int gold, int xp, int potions,  List<string> inventory)
+    public Player(string name, string klass, int hp, int maxhp, int attack, int defence, int gold, int xp, int potions, List<string> inventory)
     {
         Name = name;
         Klasse = klass;
@@ -28,24 +28,11 @@ public abstract class Player
         Gold = gold;
         XP = xp;
         Potions = potions;
-        Inventory = inventory;
+        Inventory = new List<string>{ "Wooden Sword", "Cloth Armour" };  // Alla players startar med dessa items i sin invenory
     }
-    
-
-   /* void IDefence.Defence()
+    /*public virtual void TryRunAway()
     {
-        throw new NotImplementedException();
-    }
-
-    public void Attack()
-    {
-        throw new NotImplementedException();  behövs dessa här iom att de ska defineras i subklasserna? 
-        eller ska klasserna själva implementera interface?
-    }*/
-   
-    public virtual void TryRunAway()
-    {
-       /* static bool TryRunAway()
+        static bool TryRunAway()
         {
             // Flyktschans baserad på karaktärsklass
             string cls = Player[1] ?? "Warrior";
@@ -65,7 +52,7 @@ public abstract class Player
             Console.WriteLine($"Väska: {inv}");
         }
     }*/
-    }
+    
     
     
     
