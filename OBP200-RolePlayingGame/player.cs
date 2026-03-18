@@ -6,10 +6,10 @@ static string[] Player = new string[11];*/
 public abstract class Player : IAttack, IDefence
 {
     // private, public eller protected? 
-    public string Name { get; private set; }  
+    public string Name { get; }  
     public string Klass { get; private set; }
-    public int Hp { get; private set; }
-    public int MaxHp { get; private set; }
+    public int Health { get; private set; }
+    public int Maxhealth { get; private set; }
     public int Attack { get; private set; }
     public int Defence { get; private set; }
     public int Gold { get; private set; }
@@ -18,12 +18,12 @@ public abstract class Player : IAttack, IDefence
     public int Potions { get; private set; }
     public List<string> Inventory { get; private set; }
 
-    public Player(string name, string klass, int hp, int maxhp, int attack, int defence, int gold, int xp, int level, int potions, List<string> inventory)
+    public Player(string name, string klass, int health, int maxhp, int attack, int defence, int gold, int xp, int level, int potions, List<string> inventory)
     {
         Name = name;
         Klass = klass;
-        Hp = hp;
-        MaxHp = maxhp;
+        Health = health;
+        Maxhealth = maxhp;
         Attack = attack;
         Defence = defence;
         Gold = gold;
@@ -35,6 +35,15 @@ public abstract class Player : IAttack, IDefence
 
     public abstract void Attackera();
     public abstract void Shield();
+
+    public void ShowStatusPlayer()
+    {
+        Console.WriteLine($"Namn: {Name} Health: {Health} / Maxhealth{Maxhealth} Attack {Attack}  Defence {Defence} Gold {Gold} XP {XP} level {Level} Potions: {Potions}");
+        foreach (var item in Inventory)
+        {
+            Console.Write(item",");
+        }
+    }
 
     /*public virtual void TryRunAway()
     {
@@ -48,16 +57,10 @@ public abstract class Player : IAttack, IDefence
             return Rng.NextDouble() < chance;*/
 }
     //DoRest() borde finnas här 
+
     
-   /* static void ShowStatus()
-    {
-        Console.WriteLine($"[{Player[0]} | {Player[1]}]  HP {Player[2]}/{Player[3]}  ATK {Player[4]}  DEF {Player[5]}  LVL {Player[8]}  XP {Player[7]}  Guld {Player[6]}  Drycker {Player[9]}");
-        var inv = (Player[10] ?? "");
-        if (!string.IsNullOrWhiteSpace(inv))
-        {
-            Console.WriteLine($"Väska: {inv}");
-        }
-    }*/
+    
+    
     
     
     

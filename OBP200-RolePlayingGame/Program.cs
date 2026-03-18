@@ -79,12 +79,18 @@ class Program
         int hp = 0, maxhp = 0, atk = 0, def = 0;
         int potions = 0, gold = 0;
         
+        List<Player> spelare = []; //Tillägg
+        
         switch (k)
         {
             case "1": // Warrior: tankig
-                cls = "Warrior";
-                maxhp = 40; hp = 40; atk = 7; def = 5; potions = 2; gold = 15;
-                break;
+               /* cls = "Warrior";
+                maxhp = 40; hp = 40; atk = 7; def = 5; potions = 2; gold = 15;*/
+               var War = new Warrior(); // får inte detta attg fungera 
+               spelare.Add(War);
+               
+               
+               break;
             case "2": // Mage: hög damage, låg def
                 cls = "Mage";
                 maxhp = 28; hp = 28; atk = 10; def = 2; potions = 2; gold = 15;
