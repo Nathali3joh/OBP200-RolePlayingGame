@@ -69,6 +69,7 @@ class Program
     {
         Console.Write("Ange namn: ");
         var name = (Console.ReadLine() ?? "").Trim();
+        
         if (string.IsNullOrWhiteSpace(name)) name = "Namnlös";
 
         Console.WriteLine("Välj klass: 1) Warrior  2) Mage  3) Rogue");

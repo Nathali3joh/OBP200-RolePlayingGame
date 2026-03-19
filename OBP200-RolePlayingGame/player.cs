@@ -3,7 +3,7 @@ namespace OBP200_RolePlayingGame;
 /* index: 0 Name, 1 Class, 2 HP, 3 MaxHP, 4 ATK, 5 DEF, 6 GOLD, 7 XP, 8 LEVEL, 9 POTIONS, 10 INVENTORY (semicolon-sep)
 static string[] Player = new string[11];*/
 
-public abstract class Player : IAttack, IDefence
+public abstract class Player 
 {
     // private, public eller protected? 
     public string Name { get; }  
@@ -17,6 +17,8 @@ public abstract class Player : IAttack, IDefence
     public int Level {get; private set;}
     public int Potions { get; private set; }
     public List<string> Inventory { get; private set; }
+    protected IAttack Attackera;
+    protected IDefence Defend;
 
     public Player(string name, string klass, int health, int maxhp, int attack, int defence, int gold, int xp, int level, int potions, List<string> inventory)
     {
@@ -32,10 +34,6 @@ public abstract class Player : IAttack, IDefence
         Potions = potions;
         Inventory = new List<string>{ "Wooden Sword", "Cloth Armour" };  // Alla players startar med dessa items i sin invenory
     }
-
-    public abstract void Attackera();
-    public abstract void Shield();
-
     public void ShowStatusPlayer()
     {
         Console.WriteLine($"Namn: {Name} Health: {Health} / Maxhealth{Maxhealth} Attack {Attack}  Defence {Defence} Gold {Gold} XP {XP} level {Level} Potions: {Potions}");
