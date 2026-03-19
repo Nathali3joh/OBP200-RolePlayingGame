@@ -36,7 +36,7 @@ public abstract class Player
     }
     public void ShowStatusPlayer()
     {
-        Console.WriteLine($"Namn:  | Health: {Health} / Maxhealth: {Maxhealth} | Attack: {Attack} | Defence: {Defence} | Gold: {Gold} | XP: {XP} | level: {Level} | Potions: {Potions}");
+        Console.WriteLine($"Klass {Klass}  | Health: {Health} / Maxhealth: {Maxhealth} | Attack: {Attack} | Defence: {Defence} | Gold: {Gold} | XP: {XP} | level: {Level} | Potions: {Potions}");
         Console.Write("Väskans innehåll: ");
         foreach (var inventory in Inventory)
         {
