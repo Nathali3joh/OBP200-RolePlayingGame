@@ -86,9 +86,10 @@ class Program
             case "1": // Warrior: tankig
                /* cls = "Warrior";
                 maxhp = 40; hp = 40; atk = 7; def = 5; potions = 2; gold = 15;*/
-               var War = new Warrior(); // får inte detta att 
-               spelare.Add(War);
-               War.ShowStatusPlayer();
+               
+               Player Nathalie = new Warrior(); // får inte detta att 
+               spelare.Add(Nathalie);
+               Nathalie.ShowStatusPlayer();
                
                
                break;
