@@ -36,13 +36,13 @@ public abstract class Player
     }
     public void ShowStatusPlayer()
     {
-        Console.WriteLine($"Namn: {Name} Health: {Health} / Maxhealth{Maxhealth} Attack {Attack}  Defence {Defence} Gold {Gold} XP {XP} level {Level} Potions: {Potions}");
-        foreach (var item in Inventory)
+        Console.WriteLine($"Namn: {Name} | Health: {Health} / Maxhealth: {Maxhealth} | Attack: {Attack} | Defence: {Defence} | Gold: {Gold} | XP: {XP} | level: {Level} | Potions: {Potions}");
+        Console.Write("Väskans innehåll: ");
+        foreach (var inventory in Inventory)
         {
-            Console.Write(item + ",");
+            Console.Write(inventory + ",");
         }
     }
-    
     //DoRest() borde finnas här 
     public void DoRest()
     {
@@ -60,7 +60,7 @@ public abstract class Player
             if (cls == "Mage") chance = 0.35;
             return Rng.NextDouble() < chance;*/
 }
-    //DoRest() borde finnas här 
+    //IsplayerDead bör ligga här, även UsePotion 
     
 
     
