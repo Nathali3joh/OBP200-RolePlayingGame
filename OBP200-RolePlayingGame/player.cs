@@ -17,8 +17,8 @@ public abstract class Player
     public int Level {get; private set;}
     public int Potions { get; private set; }
     public List<string> Inventory { get; private set; }
-    protected IAttack Attackera;
-    protected IDefence Defend;
+    protected ISpecialAttack Attackera;
+   
 
     public Player(string name, string klass, int health, int maxhp, int attack, int defence, int gold, int xp, int level, int potions, List<string> inventory)
     {
