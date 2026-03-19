@@ -79,28 +79,25 @@ class Program
         string cls = "Warrior";
         int hp = 0, maxhp = 0, atk = 0, def = 0;
         int potions = 0, gold = 0;
-        
-        List<Player> spelare = []; //Tillägg
+
+        Player player;
         
         switch (choice)
         {
             case "1": // Warrior: tankig
                /* cls = "Warrior";
                 maxhp = 40; hp = 40; atk = 7; def = 5; potions = 2; gold = 15;*/
-               
-               Player Nathalie = new Warrior(); // får inte detta att 
-               spelare.Add(Nathalie);
-               Nathalie.ShowStatusPlayer();
-               
-               
+               player = new Warrior();
                break;
             case "2": // Mage: hög damage, låg def
                 cls = "Mage";
                 maxhp = 28; hp = 28; atk = 10; def = 2; potions = 2; gold = 15;
+                player = new Mage();
                 break;
             case "3": // Rogue: krit-chans
                 cls = "Rogue";
                 maxhp = 32; hp = 32; atk = 8; def = 3; potions = 3; gold = 20;
+                player = new Rouge();
                 break;
             default:
                 cls = "Warrior";
@@ -133,7 +130,7 @@ class Program
 
         CurrentRoomIndex = 0;
 
-        Console.WriteLine($"Välkommen, {name} the {cls}!");
+        Console.Write($"Välkommen, {name} the {cls}!");
         ShowStatus();
     }
 
