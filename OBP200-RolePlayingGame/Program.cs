@@ -114,7 +114,7 @@ class Program
         int gold = player.Gold;
 
         // Fyll player-array
-        //Player[0] = name;
+        Player[0] = name;
        // name = player.Name;
         Player[1] = cls;
         Player[2] = hp.ToString();
@@ -225,7 +225,7 @@ class Program
         while (enemyHp > 0 && !IsPlayerDead())
         {
             Console.WriteLine();
-            ShowStatus();
+            //ShowStatus();
             Console.WriteLine($"Fiende: {enemy[1]} HP={enemyHp}");
             Console.WriteLine("[A] Attack   [X] Special   [P] Dryck   [R] Fly");
             if (isBoss) Console.WriteLine("(Du kan inte fly från en boss!)");
@@ -652,7 +652,7 @@ class Program
 
     // ======= Status =======
 
-    static void ShowStatus()
+   /* static void ShowStatus()
     {
         Console.WriteLine($"[{Player[0]} | {Player[1]}]  HP {Player[2]}/{Player[3]}  ATK {Player[4]}  DEF {Player[5]}  LVL {Player[8]}  XP {Player[7]}  Guld {Player[6]}  Drycker {Player[9]}");
         var inv = (Player[10] ?? "");
@@ -660,7 +660,7 @@ class Program
         {
             Console.WriteLine($"Väska: {inv}");
         }
-    }
+    }*/
     
     // ======= Hjälpmetoder =======
 
