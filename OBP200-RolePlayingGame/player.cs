@@ -42,6 +42,12 @@ public abstract class Player
             Console.Write(item + ",");
         }
     }
+    
+    //DoRest() borde finnas här 
+    public void DoRest()
+    {
+        Health = Maxhealth;
+    }
 
     /*public virtual void TryRunAway()
     {
@@ -55,6 +61,7 @@ public abstract class Player
             return Rng.NextDouble() < chance;*/
 }
     //DoRest() borde finnas här 
+    
 
     
     
