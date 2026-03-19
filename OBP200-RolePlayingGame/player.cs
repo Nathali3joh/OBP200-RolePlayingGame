@@ -6,7 +6,7 @@ static string[] Player = new string[11];*/
 public abstract class Player 
 {
     // private, public eller protected? 
-    public string Name { get; }  
+    //public string Name { get; }  
     public string Klass { get; private set; }
     public int Health { get; private set; }
     public int Maxhealth { get; private set; }
@@ -22,7 +22,7 @@ public abstract class Player
 
     public Player(string name, string klass, int health, int maxhp, int attack, int defence, int gold, int xp, int level, int potions, List<string> inventory)
     {
-        Name = name;
+        //Name = name;
         Klass = klass;
         Health = health;
         Maxhealth = maxhp;
@@ -36,11 +36,12 @@ public abstract class Player
     }
     public void ShowStatusPlayer()
     {
-        Console.WriteLine($"Namn: {Name} | Health: {Health} / Maxhealth: {Maxhealth} | Attack: {Attack} | Defence: {Defence} | Gold: {Gold} | XP: {XP} | level: {Level} | Potions: {Potions}");
+        Console.WriteLine($"Namn:  | Health: {Health} / Maxhealth: {Maxhealth} | Attack: {Attack} | Defence: {Defence} | Gold: {Gold} | XP: {XP} | level: {Level} | Potions: {Potions}");
         Console.Write("Väskans innehåll: ");
         foreach (var inventory in Inventory)
         {
-            Console.Write(inventory + ",");
+            Console.WriteLine(inventory + ","); // gör så de hamnar på samma rad 
+            
         }
     }
     //DoRest() borde finnas här 
