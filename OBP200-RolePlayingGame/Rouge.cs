@@ -4,20 +4,20 @@ namespace OBP200_RolePlayingGame;
 
 public class Rouge : Player, IAttack, IDefence
 {
-    public Rouge() : base("", "Rouge", 32,32,8,3,20,0, 0,3, inventory: new List<string>())
+    public Rouge() : base("", "Rouge", 32,32,8,3,20,0, 1,3, inventory: new List<string>())
     {
         
     }
 
     public int Defend()
     {
-        Console.WriteLine($"{Name} is shielding");
+        Console.WriteLine($" is shielding");
         return 0;
     }
 
     public int Attackera()
     {
-        Console.WriteLine($"{Name} is attacking");
+        Console.WriteLine($"  is attacking");
         return 0;
     }
 
