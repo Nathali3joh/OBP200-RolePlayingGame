@@ -1,7 +1,7 @@
 namespace OBP200_RolePlayingGame;
 
-public interface IAttack
+public interface ISpecialAttack
 {
-    int Attackera();
+   
     int SpecialAttack();
 }
