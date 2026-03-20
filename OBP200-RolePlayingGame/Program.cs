@@ -9,13 +9,14 @@ class Program
 
     // Spelarens "databas": alla värden som strängar
     // index: 0 Name, 1 Class, 2 HP, 3 MaxHP, 4 ATK, 5 DEF, 6 GOLD, 7 XP, 8 LEVEL, 9 POTIONS, 10 INVENTORY (semicolon-sep)
-    static string[] Player = new string[11];
-    
+   static string [] Player = new String[11];
 
+   private static Player player;
+   
     // Rum: [type, label]
     // types: battle, treasure, shop, rest, boss
     static List<string[]> Rooms = new List<string[]>();
-
+    
     // Fiendemallar: [type, name, HP, ATK, DEF, XPReward, GoldReward]
     static List<string[]> EnemyTemplates = new List<string[]>();
 
@@ -30,6 +31,7 @@ class Program
     {
         Console.OutputEncoding = Encoding.UTF8;
         InitEnemyTemplates();
+      
 
         while (true)
         {
@@ -60,6 +62,7 @@ class Program
 
     static void ShowMainMenu()
     {
+       
         Console.WriteLine("=== Text-RPG ===");
         Console.WriteLine("1. Nytt spel");
         Console.WriteLine("2. Avsluta");
@@ -77,9 +80,6 @@ class Program
         Console.Write("Val: ");
         string choice = (Console.ReadLine() ?? "").Trim();
 
-       // Player player;
-       Player player;
-        
         switch (choice)
         {
             case "1": // Warrior: tankig
@@ -104,6 +104,7 @@ class Program
                 /*cls = "Warrior";
                 maxhp = 40; hp = 40; atk = 7; def = 5; potions = 2; gold = 15;*/
                 break;
+            
         }
         string cls = player.Type;
         int hp = player.Health;
@@ -114,9 +115,6 @@ class Program
         int xp = player.XP;
         int level = player.Level;
         int potions = player.Potions;
-       
-        
-       
 
         /*// Fyll player-array
         Player[0] = name;
@@ -147,7 +145,7 @@ class Program
 
         Console.WriteLine($"Välkommen, {name} the {player.Type}!"); 
         player.ShowStatusPlayer();
-        //ShowStatus();
+        
     }
 
     static void RunGameLoop()
@@ -231,7 +229,7 @@ class Program
         while (enemyHp > 0 && !IsPlayerDead())
         {
             Console.WriteLine();
-            //Showstatus 
+            player.ShowStatusPlayer(); 
             Console.WriteLine($"Fiende: {enemy[1]} HP={enemyHp}");
             Console.WriteLine("[A] Attack   [X] Special   [P] Dryck   [R] Fly");
             if (isBoss) Console.WriteLine("(Du kan inte fly från en boss!)");
@@ -467,10 +465,11 @@ class Program
         return Rng.NextDouble() < chance;
     }
 
-    static bool IsPlayerDead()
-    {
-        return ParseInt(Player[2], 0) <= 0;
-    }
+   static bool IsPlayerDead()
+   {
+       return player.Health <= 0;
+       //return ParseInt(Player[2], 0) <= 0;
+   }
 
     static void AddPlayerXp(int amount)
     {
