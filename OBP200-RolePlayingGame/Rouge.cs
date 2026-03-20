@@ -4,7 +4,7 @@ namespace OBP200_RolePlayingGame;
 
 public class Rouge : Player, ISpecialAttack
 {
-    public Rouge() : base("", "Rouge", 32,32,8,3,20,0, 1,3, inventory: new List<string>())
+    public Rouge() : base( "Rouge", 32,32,8,3,20,0, 1,3, inventory: new List<string>())
     {
         
     }

@@ -7,7 +7,7 @@ public abstract class Player
 {
     // private, public eller protected? 
     //public string Name { get; }  
-    public string Klass { get; private set; }
+    public string Type { get; private set; }
     public int Health { get; private set; }
     public int Maxhealth { get; private set; }
     public int Attack { get; private set; }
@@ -20,10 +20,10 @@ public abstract class Player
     protected ISpecialAttack Attackera;
    
 
-    public Player(string name, string klass, int health, int maxhp, int attack, int defence, int gold, int xp, int level, int potions, List<string> inventory)
+    public Player( string type, int health, int maxhp, int attack, int defence, int gold, int xp, int level, int potions, List<string> inventory)
     {
         //Name = name;
-        Klass = klass;
+        Type = type;
         Health = health;
         Maxhealth = maxhp;
         Attack = attack;
@@ -36,7 +36,7 @@ public abstract class Player
     }
     public void ShowStatusPlayer()
     {
-        Console.WriteLine($"Klass {Klass}  | Health: {Health} / Maxhealth: {Maxhealth} | Attack: {Attack} | Defence: {Defence} | Gold: {Gold} | XP: {XP} | level: {Level} | Potions: {Potions}");
+        Console.WriteLine($"Type: {Type}  | Health: {Health} / {Maxhealth} | Attack: {Attack} | Defence: {Defence} | Gold: {Gold} | XP: {XP} | Level: {Level} | Potions: {Potions}");
         Console.Write("Väskans innehåll: ");
         foreach (var inventory in Inventory)
         {

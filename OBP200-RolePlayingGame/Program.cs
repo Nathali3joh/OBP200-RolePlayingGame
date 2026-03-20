@@ -10,6 +10,7 @@ class Program
     // Spelarens "databas": alla värden som strängar
     // index: 0 Name, 1 Class, 2 HP, 3 MaxHP, 4 ATK, 5 DEF, 6 GOLD, 7 XP, 8 LEVEL, 9 POTIONS, 10 INVENTORY (semicolon-sep)
     static string[] Player = new string[11];
+    
 
     // Rum: [type, label]
     // types: battle, treasure, shop, rest, boss
@@ -25,7 +26,6 @@ class Program
     static Random Rng = new Random();
 
     // ======= Main =======
-
     static void Main(string[] args)
     {
         Console.OutputEncoding = Encoding.UTF8;
@@ -67,15 +67,18 @@ class Program
 
     static void StartNewGame()
     {
+        
         Console.Write("Ange namn: ");
         var name = (Console.ReadLine() ?? "").Trim();
         if (string.IsNullOrWhiteSpace(name)) name = "Namnlös";
+        
 
         Console.WriteLine("Välj klass: 1) Warrior  2) Mage  3) Rogue");
         Console.Write("Val: ");
         string choice = (Console.ReadLine() ?? "").Trim();
 
-        Player player;
+       // Player player;
+       Player player;
         
         switch (choice)
         {
@@ -83,37 +86,39 @@ class Program
                /* cls = "Warrior";
                 maxhp = 40; hp = 40; atk = 7; def = 5; potions = 2; gold = 15;*/
                player = new Warrior();
-               player.ShowStatusPlayer();
-               
-               
                break;
+            
             case "2": // Mage: hög damage, låg def
                 /*cls = "Mage";
                 maxhp = 28; hp = 28; atk = 10; def = 2; potions = 2; gold = 15;*/
                 player = new Mage();
-                player.ShowStatusPlayer();
-                
                 break;
-            case "3": // Rogue: krit-chans
+            
+            case "3": // Rogue: krit-chans 
                 /*cls = "Rogue";
                 maxhp = 32; hp = 32; atk = 8; def = 3; potions = 3; gold = 20;*/
                 player = new Rouge();
-                player.ShowStatusPlayer();
                 break;
+            
             default: player = new Warrior();
                 /*cls = "Warrior";
                 maxhp = 40; hp = 40; atk = 7; def = 5; potions = 2; gold = 15;*/
                 break;
         }
-        string cls = player.Klass;
+        string cls = player.Type;
         int hp = player.Health;
         int maxhp = player.Maxhealth;
         int atk = player.Attack;
         int def = player.Defence;
-        int potions = player.Potions;
         int gold = player.Gold;
+        int xp = player.XP;
+        int level = player.Level;
+        int potions = player.Potions;
+       
+        
+       
 
-        // Fyll player-array
+        /*// Fyll player-array
         Player[0] = name;
        // name = player.Name;
         Player[1] = cls;
@@ -125,7 +130,7 @@ class Program
         Player[7] = "0";   // XP
         Player[8] = "1";   // LEVEL
         Player[9] = potions.ToString();
-        Player[10] = "Wooden Sword;Cloth Armor"; // inventory som semicolon-separerad sträng
+        Player[10] = "Wooden Sword;Cloth Armor"; // inventory som semicolon-separerad sträng*/
         
 
         // Initiera karta (linjärt äventyr)
@@ -140,7 +145,8 @@ class Program
 
         CurrentRoomIndex = 0;
 
-        Console.WriteLine($"Välkommen, {name} the {player.Klass}!"); // cls innan
+        Console.WriteLine($"Välkommen, {name} the {player.Type}!"); 
+        player.ShowStatusPlayer();
         //ShowStatus();
     }
 
@@ -225,7 +231,7 @@ class Program
         while (enemyHp > 0 && !IsPlayerDead())
         {
             Console.WriteLine();
-            //ShowStatus();
+            //Showstatus 
             Console.WriteLine($"Fiende: {enemy[1]} HP={enemyHp}");
             Console.WriteLine("[A] Attack   [X] Special   [P] Dryck   [R] Fly");
             if (isBoss) Console.WriteLine("(Du kan inte fly från en boss!)");
