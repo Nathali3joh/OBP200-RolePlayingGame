@@ -1,9 +1,6 @@
+using System.Data.SqlTypes;
+
 namespace OBP200_RolePlayingGame;
-
-/* index: 0 Name, 1 Class, 2 HP, 3 MaxHP, 4 ATK, 5 DEF, 6 GOLD, 7 XP, 8 LEVEL, 9 POTIONS, 10 INVENTORY (semicolon-sep)
-static string[] Player = new string[11];*/
-// Random
-
 public abstract class Player
 {
     //private, public eller protected? 
@@ -19,7 +16,6 @@ public abstract class Player
     public int Potions { get; set; }
     public List<string> Inventory { get; set; }
    
-
 
     public Player( /*string name,*/ string type, int health, int maxhp, int attack, int defence, int gold, int xp,
         int level, int potions, List<string> inventory)
@@ -38,6 +34,7 @@ public abstract class Player
     }
         public Random Rnd = new Random();
 
+
     public void ShowStatusPlayer()
     {
         Console.WriteLine($"Type: {Type}  | Health: {Health} / {Maxhealth} | Attack: {Attack} | Defence: {Defence} | Gold: {Gold} | XP: {XP} | Level: {Level} | Potions: {Potions}");
@@ -47,7 +44,12 @@ public abstract class Player
             Console.WriteLine(inventory + ","); // gör så de hamnar på samma rad 
 
         }
-    } 
+    }
+
+    public virtual bool TryRunAway()
+    {
+        return false;
+    }
     public virtual int CalculatePlayerDamage(int enemyDef)
     {
         int attack = Attack;
@@ -72,10 +74,11 @@ public abstract class Player
         {
           Console.WriteLine("Du har inga drycker kvar.");
           return; 
-        }
+        }  
+         
          int hp = Health;
          int maxhp = Maxhealth;
-      
+         
          // Helning av spelare 
          int heal = 12; 
          Health = Math.Min(maxhp, hp + heal); 
