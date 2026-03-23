@@ -5,8 +5,11 @@ public class Mage : Player
     {
        
     }
-
-  
+    public override bool TryRunAway()
+    {
+        double chance = 0.35;
+        return Rnd.NextDouble() < chance;
+    }
 
     /* public override int UseClassSpecial()
     {
