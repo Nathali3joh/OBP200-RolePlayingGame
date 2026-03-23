@@ -161,7 +161,7 @@ class Program
             case "shop":
                 return DoShop();
             case "rest": player.DoRest();
-                return true; // varför true?
+                return true; 
             default:
                 Console.WriteLine("Du vandrar vidare...");
                 return true;
@@ -183,33 +183,30 @@ class Program
         {
             Console.WriteLine();
             player.ShowStatusPlayer(); 
-            //Console.WriteLine($"Fiende: {enemy[1]} HP={enemyHealth}");
-            Console.WriteLine($"Fiende: {enemy.Name} HP = {enemy.Health}");
+            Console.WriteLine($"Fiende: {enemy.Name} HP = {enemyHealth}");
             Console.WriteLine("[A] Attack   [X] Special   [P] Dryck   [R] Fly");
             if (isBoss) Console.WriteLine("(Du kan inte fly från en boss!)");
             Console.Write("Val: ");
 
-            var cmd  = (Console.ReadLine() ?? "").Trim().ToUpperInvariant();
+            var battleChoice  = (Console.ReadLine() ?? "").Trim().ToUpperInvariant();
 
-            if (cmd == "A")
+            if (battleChoice == "A")
             {
                 int damage = player.CalculatePlayerDamage(enemyDefence); 
                 enemyHealth -= damage;
-               // Console.WriteLine($"Du slog {enemy[1]} för {damage} skada.");
                 Console.WriteLine($"Du slog {enemy.Name} för {damage} skada.");
             }
-            else if (cmd == "X")
+            else if (battleChoice == "X")
             {
                 int special = UseClassSpecial(enemyDefence, isBoss);
                 enemyHealth -= special;
-                //Console.WriteLine($"Special! {enemy[1]} tar {special} skada.");
                 Console.WriteLine($"Special! {enemy.Name} tar {special} skada.");
             }
-            else if (cmd == "P")
+            else if (battleChoice == "P")
             {
                 player.UsePotion();
             }
-            else if (cmd == "R" && !isBoss)
+            else if (battleChoice == "R" && !isBoss)
             {
                 if ( player.TryRunAway())
                 {
@@ -241,9 +238,9 @@ class Program
         }
 
         // Vinstrapporter, XP, guld, loot
-        int xpReward = player.Xp;
+        int xpReward = enemy.XpReward;
         //int xpReward = ParseInt(enemy[5], 5);
-        int goldReward = player.Gold;
+        int goldReward = enemy.GoldReward;
        // int goldReward = ParseInt(enemy[6], 3);
 
         AddPlayerXp(xpReward);
