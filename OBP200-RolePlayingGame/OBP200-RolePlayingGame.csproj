@@ -7,9 +7,8 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
     </PropertyGroup>
-
     <ItemGroup>
-      <Folder Include="klasser\" />
+        <Folder Include="klasser\" />
     </ItemGroup>
 
 </Project>
