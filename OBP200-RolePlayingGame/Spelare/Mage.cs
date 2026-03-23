@@ -6,16 +6,10 @@ public class Mage : Player
        
     }
     public override bool TryRunAway()
-    {
+    {  
         double chance = 0.35;
         return Rnd.NextDouble() < chance;
-    }
-
-    /* public override int UseClassSpecial()
-    {
-        return base.UseClassSpecial();
-    }*/
-
+    } 
     public override int CalculatePlayerDamage(int enemyDef)
     {
         return base.CalculatePlayerDamage(enemyDef) + 2 ;
