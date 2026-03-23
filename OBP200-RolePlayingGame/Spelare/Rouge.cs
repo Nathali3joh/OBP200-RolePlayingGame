@@ -5,15 +5,11 @@ public class Rouge : Player
     {
         
     }
-
     public override bool TryRunAway()
     {
         double chance = 0.5;
         return Rnd.NextDouble() < chance;
     }
-
-   
-
     public override int CalculatePlayerDamage(int enemyDef)
     {
         return base.CalculatePlayerDamage(enemyDef) + ((Rnd.NextDouble() < 0.2) ? 4 : 0);
