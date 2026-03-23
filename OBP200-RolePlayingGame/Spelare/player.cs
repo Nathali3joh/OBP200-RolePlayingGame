@@ -5,7 +5,6 @@ namespace OBP200_RolePlayingGame;
 public abstract class Player: IIsDead
 {
     //private, public eller protected? 
-    //public string Name { get; }  
     public string Type { get; set; }
     public int Health { get; set; }
     public int Maxhealth { get; set; }
@@ -16,12 +15,11 @@ public abstract class Player: IIsDead
     public int Level { get; set; }
     public int Potions { get; set; }
     public List<string> Inventory { get; set; }
-   
-
-    public Player( /*string name,*/ string type, int health, int maxhp, int attack, int defence, int gold, int xp,
+    
+    public Player( string type, int health, int maxhp, int attack, int defence, int gold, int xp,
         int level, int potions, List<string> inventory)
     {
-        // Name = name;
+        
         Type = type;
         Health = health;
         Maxhealth = maxhp;
@@ -34,15 +32,13 @@ public abstract class Player: IIsDead
         Inventory = new List<string> { "Wooden Sword", "Cloth Armour" }; 
     }
     public Random Rnd = new Random();
-
-
     public void ShowStatusPlayer()
     {
         Console.WriteLine($"Type: {Type}  | Health: {Health} / {Maxhealth} | Attack: {Attack} | Defence: {Defence} | Gold: {Gold} | XP: {Xp} | Level: {Level} | Potions: {Potions}");
         Console.Write("Väskans innehåll: ");
         foreach (var inventory in Inventory)
         {
-            Console.WriteLine(inventory + ","); // gör så de hamnar på samma rad 
+            Console.WriteLine(inventory + ","); 
 
         }
     }
@@ -63,10 +59,6 @@ public abstract class Player: IIsDead
     {
         return Health <= 0;
     }
-    /*public bool IsPlayerDead()
-    {
-        return Health <= 0;
-    }*/
     public void DoRest()
     { 
         Health = Maxhealth;
