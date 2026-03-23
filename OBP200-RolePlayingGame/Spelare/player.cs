@@ -1,7 +1,8 @@
 using System.Data.SqlTypes;
+using System.Xml;
 
 namespace OBP200_RolePlayingGame;
-public abstract class Player
+public abstract class Player: IIsDead
 {
     //private, public eller protected? 
     //public string Name { get; }  
@@ -11,7 +12,7 @@ public abstract class Player
     public int Attack { get; set; }
     public int Defence { get; set; }
     public int Gold { get; set; }
-    public int XP { get; set; } // finns i listan player men inte som startvärde för de olika spelarna..Men när listan fylls..
+    public int Xp { get; set; } 
     public int Level { get; set; }
     public int Potions { get; set; }
     public List<string> Inventory { get; set; }
@@ -27,17 +28,17 @@ public abstract class Player
         Attack = attack;
         Defence = defence;
         Gold = gold;
-        XP = xp;
+        Xp = xp;
         Level = level;
         Potions = potions;
-        Inventory = new List<string> { "Wooden Sword", "Cloth Armour" }; // Alla players startar med dessa items i sin invenory
+        Inventory = new List<string> { "Wooden Sword", "Cloth Armour" }; 
     }
-        public Random Rnd = new Random();
+    public Random Rnd = new Random();
 
 
     public void ShowStatusPlayer()
     {
-        Console.WriteLine($"Type: {Type}  | Health: {Health} / {Maxhealth} | Attack: {Attack} | Defence: {Defence} | Gold: {Gold} | XP: {XP} | Level: {Level} | Potions: {Potions}");
+        Console.WriteLine($"Type: {Type}  | Health: {Health} / {Maxhealth} | Attack: {Attack} | Defence: {Defence} | Gold: {Gold} | XP: {Xp} | Level: {Level} | Potions: {Potions}");
         Console.Write("Väskans innehåll: ");
         foreach (var inventory in Inventory)
         {
@@ -45,7 +46,6 @@ public abstract class Player
 
         }
     }
-
     public virtual bool TryRunAway()
     {
         return false;
@@ -58,36 +58,63 @@ public abstract class Player
 
         return Math.Max(1, baseDamage + roll);
     }
-    public bool IsPlayerDead()
+
+    public bool IsDead()
     {
         return Health <= 0;
     }
-    public void DoRest()
+    /*public bool IsPlayerDead()
     {
+        return Health <= 0;
+    }*/
+    public void DoRest()
+    { 
         Health = Maxhealth;
     } 
     public void UsePotion()
      {
         int potion = Potions;
-       
         if (potion <= 0)
         {
           Console.WriteLine("Du har inga drycker kvar.");
           return; 
-        }  
-         
+        }
          int hp = Health;
-         int maxhp = Maxhealth;
-         
+        
          // Helning av spelare 
          int heal = 12; 
-         Health = Math.Min(maxhp, hp + heal); 
+         Health = Math.Min(Maxhealth, Health + heal); 
          Potions -= 1; 
          Console.WriteLine($"Du dricker en dryck och återfår { Health - hp} HP.");
     }
+    public void SellMinorGems()
+    {
+    if (Inventory.Count == 0)
+    {
+        Console.WriteLine("Du har inga föremål att sälja.");
+        return;
+    }
+    int count = Inventory.Count(x => x == "Minor Gem");
+    if (count == 0)
+    {
+        Console.WriteLine("Inga 'Minor Gem' i väskan.");
+        return;
+    }
+
+    Inventory.RemoveAll(x => x == "Minor Gem");
+
+    Gold += count * 5;
+    Console.WriteLine($"Du säljer {count} st Minor Gem för {count * 5} guld.");
+}
+
+
+   
+      
 
     
-}
+} 
+        
+    
   
     
 
