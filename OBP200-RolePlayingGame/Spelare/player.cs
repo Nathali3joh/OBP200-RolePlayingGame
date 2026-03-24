@@ -65,19 +65,17 @@ public abstract class Player: IIsDead
     } 
     public void UsePotion()
      {
-        int potion = Potions;
-        if (potion <= 0)
+         if (Potions <= 0)
         {
           Console.WriteLine("Du har inga drycker kvar.");
           return; 
         }
-         int hp = Health;
+         int currentHealth = Health;
         
          // Helning av spelare 
-         int heal = 12; 
-         Health = Math.Min(Maxhealth, Health + heal); 
+         Health = Math.Min(Maxhealth, Health + 12); 
          Potions -= 1; 
-         Console.WriteLine($"Du dricker en dryck och återfår { Health - hp} HP.");
+         Console.WriteLine($"Du dricker en dryck och återfår { Health - currentHealth} HP.");
     }
     public void SellMinorGems()
     {
