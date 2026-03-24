@@ -48,8 +48,7 @@ public abstract class Player: IIsDead
     }
     public virtual int CalculatePlayerDamage(Enemy enemy)
     {
-        int attack = Attack;
-        int baseDamage = Math.Max(1, attack - ( enemy.Defence/ 2));
+        int baseDamage = Math.Max(1, Attack - ( enemy.Defence/ 2));
         int roll = Rnd.Next(0, 3); // liten variation1
 
         return Math.Max(1, baseDamage + roll);
@@ -68,7 +67,7 @@ public abstract class Player: IIsDead
          if (Potions <= 0)
         {
           Console.WriteLine("Du har inga drycker kvar.");
-          return; 
+          return;
         }
          int currentHealth = Health;
         
