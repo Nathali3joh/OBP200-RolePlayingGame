@@ -170,17 +170,12 @@ class Program
     {
         var enemy = GenerateEnemy(isBoss);
         Console.WriteLine($"En {enemy.Type} dyker upp! HP = {enemy.Health} | Attack = {enemy.Attack} | Defence = {enemy.Defence}");
-        
-        
-        int enemyHealth = enemy.Health;
-        int enemyAttack = enemy.Attack;
-        int enemyDefence = enemy.Defence;
 
-        while (enemyHealth > 0 && !player.IsDead())
+        while (enemy.Health > 0 && !player.IsDead())
         {
             Console.WriteLine();
             player.ShowStatusPlayer(); 
-            Console.WriteLine($"Fiende: {enemy.Name} HP = {enemyHealth}");
+            Console.WriteLine($"Fiende: {enemy.Name} HP = {enemy.Health}");
             Console.WriteLine("[A] Attack   [X] Special   [P] Dryck   [R] Fly");
             if (isBoss) Console.WriteLine("(Du kan inte fly från en boss!)");
             Console.Write("Val: ");
@@ -189,14 +184,14 @@ class Program
 
             if (battleChoice == "A")
             {
-                int damage = player.CalculatePlayerDamage(enemyDefence); 
-                enemyHealth -= damage;
+                int damage = player.CalculatePlayerDamage(enemy); 
+                enemy.Health -= damage;
                 Console.WriteLine($"Du slog {enemy.Name} för {damage} skada.");
             }
             else if (battleChoice == "X")
             {
-                int special = UseClassSpecial(enemyDefence, isBoss);
-                enemyHealth -= special;
+                int special = UseClassSpecial(enemy,  isBoss);
+                enemy.Health -= special;
                 Console.WriteLine($"Special! {enemy.Name} tar {special} skada.");
             }
             else if (battleChoice == "P")
@@ -220,10 +215,10 @@ class Program
                 Console.WriteLine("Du tvekar...");
             }
 
-            if (enemyHealth <= 0) break; 
+            if (enemy.Health <= 0) break; 
 
             // Fiendens tur
-            int enemyDamage = CalculateEnemyDamage(enemyAttack);
+            int enemyDamage = CalculateEnemyDamage(enemy);
             ApplyDamageToPlayer(enemyDamage);
             Console.WriteLine($"{enemy.Name} anfaller och gör {enemyDamage} skada!");
         }
@@ -243,7 +238,7 @@ class Program
         AddPlayerGold(goldReward);
 
         Console.WriteLine($"Seger! + {xpReward} XP, + {goldReward} guld.");
-        MaybeDropLoot(enemy.Name);
+        MaybeDropLoot(enemy);
        // MaybeDropLoot(enemy[1]);
 
         return true;
@@ -283,7 +278,7 @@ class Program
 
     }
 
-    static int UseClassSpecial(int enemyDef, bool vsBoss)
+    static int UseClassSpecial(Enemy enemy, bool vsBoss)
     {
         string type = player.Type.Trim();
         int specialDamage; 
@@ -293,7 +288,7 @@ class Program
         {
             // Heavy Strike: hög skada men självskada
             Console.WriteLine("Warrior använder Heavy Strike!");
-            specialDamage = Math.Max(2, player.Attack + 3 - enemyDef);
+            specialDamage = Math.Max(2, player.Attack + 3 - enemy.Defence);
             ApplyDamageToPlayer(2); // självskada
         }
         else if (type == "Mage")
@@ -305,7 +300,7 @@ class Program
             {
                 Console.WriteLine("Mage kastar Fireball!");
                 player.Gold = gold - 3;
-                specialDamage = Math.Max(3, player.Attack + 5 - (enemyDef / 2));
+                specialDamage = Math.Max(3, player.Attack + 5 - (enemy.Defence / 2));
             }
             else
             {
@@ -341,12 +336,12 @@ class Program
         return Math.Max(0, specialDamage);
     }
 
-    static int CalculateEnemyDamage(int enemyAttack)
+    static int CalculateEnemyDamage(Enemy enemy)
     {
         int defence = player.Defence;
         int roll = Rng.Next(0, 3);
         
-        int damage = Math.Max(1, enemyAttack - (defence / 2)) + roll;
+        int damage = Math.Max(1, enemy.Attack - (player.Defence / 2)) + roll;
 
         // Liten chans till "glancing blow" (minskad skada)
         if (Rng.NextDouble() < 0.1) damage = Math.Max(1, damage - 2);
@@ -414,13 +409,13 @@ class Program
         }
     }
 
-    static void MaybeDropLoot(string enemyName)
+    static void MaybeDropLoot(Enemy enemy)
     {
         // Enkel loot-regel
         if (Rng.NextDouble() < 0.35)
         {
             string item = "Minor Gem";
-            if (enemyName.Contains("Urdraken")) item = "Dragon Scale";
+            if (enemy.Name.Contains("Urdraken")) item = "Dragon Scale";
             
             player.Inventory.Add(item);
 
