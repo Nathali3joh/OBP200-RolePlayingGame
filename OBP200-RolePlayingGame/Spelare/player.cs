@@ -4,9 +4,9 @@ using System.Xml;
 namespace OBP200_RolePlayingGame;
 public abstract class Player: IIsDead
 {
-    //private, public eller protected? 
-    public string Type { get; set; }
-    public int Health { get; set; }
+    //private, public eller protected?
+    public string Type { get; protected set; }
+    public int Health { get; set ; }
     public int Maxhealth { get; set; }
     public int Attack { get; set; }
     public int Defence { get; set; }
@@ -42,10 +42,9 @@ public abstract class Player: IIsDead
 
         }
     }
-    public virtual bool TryRunAway()
-    {
-        return false;
-    }
+
+    public abstract bool TryRunAway();
+    
     public virtual int CalculatePlayerDamage(Enemy enemy)
     {
         int baseDamage = Math.Max(1, Attack - ( enemy.Defence/ 2));
