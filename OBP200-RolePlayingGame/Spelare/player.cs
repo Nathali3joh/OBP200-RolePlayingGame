@@ -46,10 +46,10 @@ public abstract class Player: IIsDead
     {
         return false;
     }
-    public virtual int CalculatePlayerDamage(int enemyDef)
+    public virtual int CalculatePlayerDamage(Enemy enemy)
     {
         int attack = Attack;
-        int baseDamage = Math.Max(1, attack - (enemyDef / 2));
+        int baseDamage = Math.Max(1, attack - ( enemy.Defence/ 2));
         int roll = Rnd.Next(0, 3); // liten variation1
 
         return Math.Max(1, baseDamage + roll);
