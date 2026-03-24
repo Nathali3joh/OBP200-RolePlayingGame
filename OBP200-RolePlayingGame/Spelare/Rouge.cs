@@ -10,9 +10,9 @@ public class Rouge : Player
         double chance = 0.5;
         return Rnd.NextDouble() < chance;
     }
-    public override int CalculatePlayerDamage(int enemyDef)
+    public override int CalculatePlayerDamage(Enemy enemy)
     {
-        return base.CalculatePlayerDamage(enemyDef) + ((Rnd.NextDouble() < 0.2) ? 4 : 0);
+        return base.CalculatePlayerDamage(enemy) + ((Rnd.NextDouble() < 0.2) ? 4 : 0);
         ;
     }
 }

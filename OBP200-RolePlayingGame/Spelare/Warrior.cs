@@ -10,9 +10,9 @@ public class Warrior : Player
        double chance = 0.25;
        return Rnd.NextDouble() < chance;
    }
-   public override int CalculatePlayerDamage(int enemyDef)
+   public override int CalculatePlayerDamage(Enemy enemy)
    {
-      return base.CalculatePlayerDamage(enemyDef) + 1;
+      return base.CalculatePlayerDamage(enemy) + 1;
    }
 }
    
