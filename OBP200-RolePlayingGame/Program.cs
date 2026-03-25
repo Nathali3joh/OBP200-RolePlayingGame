@@ -302,7 +302,7 @@ class Program
                 specialDamage = 0;
             }
         }
-        else if (type == "Rogue")
+        else if (type == "Rouge")
         {
             // Backstab: chans att ignorera försvar, hög risk/hög belöning
             if (Rng.NextDouble() < 0.5)
@@ -374,7 +374,7 @@ class Program
             
             // Uppgradering baserad på karaktärsklass
              string type  = player.Type.Trim();
-             int maxhp = player.Maxhealth;
+             int maxhp = player.MaxHealth;
              int attack = player.Attack;
              int defence = player.Defence;
 
@@ -393,10 +393,10 @@ class Program
                     maxhp += 4; attack += 3; defence += 1;
                     break;
             }
-            player.Maxhealth = maxhp;
+            player.MaxHealth = maxhp;
             player.Attack = attack;
             player.Defence = defence;
-            player.Health = player.Maxhealth; //Healt till max vid levelUp
+            player.Health = player.MaxHealth; //Healt till max vid levelUp
        
 
             Console.WriteLine($"Du når nivå {level + 1}! Värden ökade och HP återställd.");
@@ -495,7 +495,7 @@ class Program
     }
 // ======= Hjälpmetoder =======
 
-    static int ParseInt(string s, int fallback)
+   /* static int ParseInt(string s, int fallback)
     {
         try
         {
@@ -506,7 +506,7 @@ class Program
         {
             return fallback;
         }
-    }
+    }*/ 
 }
         
     
