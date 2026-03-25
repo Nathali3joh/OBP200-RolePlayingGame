@@ -14,6 +14,17 @@ public class Warrior : Player
    {
       return base.CalculatePlayerDamage(enemy) + 1;
    }
+
+   public override void LevelUp()
+   {
+       MaxHealth += 6;
+       Attack += 2;
+       Defence += 2;
+       HealToMax();
+
+   }
+
+   
 }
    
    
