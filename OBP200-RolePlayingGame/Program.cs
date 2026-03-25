@@ -97,7 +97,7 @@ class Program
         CurrentRoomIndex = 0;
 
         Console.WriteLine($"Välkommen, {name} the {player.Type}!"); 
-        player.ShowStatusPlayer();
+        player.ShowStatus();
         
     }
 
@@ -169,12 +169,12 @@ class Program
     static bool DoBattle(bool isBoss)
     {
         var enemy = GenerateEnemy(isBoss);
-        Console.WriteLine($"En {enemy.Type} dyker upp! HP = {enemy.Health} | Attack = {enemy.Attack} | Defence = {enemy.Defence}");
+        enemy.ShowStatus();
 
         while (enemy.Health > 0 && !player.IsDead())
         {
             Console.WriteLine();
-            player.ShowStatusPlayer(); 
+            player.ShowStatus(); 
             Console.WriteLine($"Fiende: {enemy.Name} HP = {enemy.Health}");
             Console.WriteLine("[A] Attack   [X] Special   [P] Dryck   [R] Fly");
             if (isBoss) Console.WriteLine("(Du kan inte fly från en boss!)");
@@ -229,18 +229,12 @@ class Program
         }
 
         // Vinstrapporter, XP, guld, loot
-        int xpReward = enemy.XpReward;
-        //int xpReward = ParseInt(enemy[5], 5);
-        int goldReward = enemy.GoldReward;
-       // int goldReward = ParseInt(enemy[6], 3);
+        AddPlayerXp(enemy.XpReward);
+        AddPlayerGold(enemy.GoldReward);
 
-        AddPlayerXp(xpReward);
-        AddPlayerGold(goldReward);
-
-        Console.WriteLine($"Seger! + {xpReward} XP, + {goldReward} guld.");
+        Console.WriteLine($"Seger! + {enemy.XpReward} XP, + {enemy.GoldReward} guld.");
         MaybeDropLoot(enemy);
-       // MaybeDropLoot(enemy[1]);
-
+        
         return true;
     } 
     static Enemy GenerateEnemy(bool isBoss)
@@ -268,7 +262,7 @@ class Program
         }
     }
 
-    static void InitEnemyTemplates()
+    static void InitEnemyTemplates() 
     {
         enemies.Clear();
         enemies.Add(new Enemy("Beast", "Vildsvin", 18, 4, 1, 6, 4));
