@@ -15,6 +15,16 @@ public class Warrior : Player
       return base.CalculatePlayerDamage(enemy) + 1;
    }
 
+   public override int SpecialAttack(Enemy enemy)
+   { // Heavy Strike: hög skada men självskada
+           Console.WriteLine("Warrior använder Heavy Strike!");
+           int specialDamage = Math.Max(2, Attack + 3 - enemy.Defence);
+           TakeDamage(2);// självskada
+           
+           return specialDamage;
+      
+   }
+
    public override void LevelUp()
    {
        MaxHealth += 6;

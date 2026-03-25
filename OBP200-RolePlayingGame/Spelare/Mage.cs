@@ -15,6 +15,25 @@ public class Mage : Player
         return base.CalculatePlayerDamage(enemy) + 2 ;
     }
 
+    public override int SpecialAttack(Enemy enemy)
+    {
+        // Fireball: stor skada, kostar guld
+        int specialDamage;
+
+        if (Gold >= 3)
+        {
+            Console.WriteLine("Mage kastar Fireball!");
+            Gold -= 3;
+            specialDamage = Math.Max(3, Attack + 5 - (enemy.Defence / 2));
+        }
+        else
+        {
+            Console.WriteLine("Inte tillräckligt med guld för att kasta Fireball (kostar 3).");
+            specialDamage = 0;
+        }
+
+        return specialDamage;
+    } 
     public override void LevelUp()
     {
         MaxHealth += 4;

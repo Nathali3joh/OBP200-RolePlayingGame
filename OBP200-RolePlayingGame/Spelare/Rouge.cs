@@ -18,6 +18,26 @@ public class Rouge : Player
         return base.CalculatePlayerDamage(enemy) + ((Rnd.NextDouble() < 0.2) ? 4 : 0);
 
     }
+
+    public override int SpecialAttack(Enemy enemy)
+    {
+        int specialDamage;
+        // Backstab: chans att ignorera försvar, hög risk/hög belöning
+        if (Rnd.NextDouble() < 0.5)
+        {
+            Console.WriteLine("Rogue utför en lyckad Backstab!");
+            specialDamage = Math.Max(4, Attack + 6);
+        }
+        else
+        {
+            Console.WriteLine("Backstab misslyckades!");
+            specialDamage = 1;
+        }
+        return specialDamage;
+    }
+
+
+
     public override void LevelUp()
     {
         MaxHealth += 5;
