@@ -52,7 +52,6 @@ class Program
     // ======= Meny & Init =======
     static void ShowMainMenu()
     {
-       
         Console.WriteLine("=== Text-RPG ===");
         Console.WriteLine("1. Nytt spel");
         Console.WriteLine("2. Avsluta");
@@ -247,8 +246,7 @@ class Program
         else 
         {
             // Slumpa bland templates
-           
-           var enemytemplate = enemies[Rng.Next(enemies.Count)];
+            var enemytemplate = enemies[Rng.Next(enemies.Count)];
 
            // Slmumpmässig justering av stats
            int hp = enemytemplate.Health + Rng.Next(-1,3);
@@ -261,7 +259,6 @@ class Program
               
         }
     }
-
     static void InitEnemyTemplates() 
     {
         enemies.Clear();
@@ -271,7 +268,6 @@ class Program
         enemies.Add(new Enemy("Slime", "Geleslem", 14, 3, 0, 5, 3));
 
     }
-
     static int UseClassSpecial(Enemy enemy, bool vsBoss)
     {
         string type = player.Type.Trim();
@@ -332,9 +328,7 @@ class Program
 
     static int CalculateEnemyDamage(Enemy enemy)
     {
-        int defence = player.Defence;
         int roll = Rng.Next(0, 3);
-        
         int damage = Math.Max(1, enemy.Attack - (player.Defence / 2)) + roll;
 
         // Liten chans till "glancing blow" (minskad skada)
@@ -344,9 +338,8 @@ class Program
     }
     static void ApplyDamageToPlayer(int damage)
     {
-        int health = player.Health;
-        health -= Math.Max(0, damage);
-        player.Health = Math.Max(0, health);
+        player.TakeDamage(damage);
+     
     }
     static void AddPlayerXp(int amount)
     { 
@@ -370,35 +363,7 @@ class Program
 
         if (xp >= nextThreshold)
         {
-            player.Level = level + 1;
-            
-            // Uppgradering baserad på karaktärsklass
-             string type  = player.Type.Trim();
-             int maxhp = player.MaxHealth;
-             int attack = player.Attack;
-             int defence = player.Defence;
-
-             switch (type.Trim())
-            {
-                case "Warrior":
-                    maxhp += 6; attack += 2; defence += 2;
-                    break;
-                case "Mage":
-                    maxhp += 4; attack += 4; defence += 1;
-                    break;
-                case "Rogue":
-                    maxhp += 5; attack += 3; defence += 1;
-                    break;
-                default:
-                    maxhp += 4; attack += 3; defence += 1;
-                    break;
-            }
-            player.MaxHealth = maxhp;
-            player.Attack = attack;
-            player.Defence = defence;
-            player.Health = player.MaxHealth; //Healt till max vid levelUp
-       
-
+            player.LevelUp();
             Console.WriteLine($"Du når nivå {level + 1}! Värden ökade och HP återställd.");
         }
     }
