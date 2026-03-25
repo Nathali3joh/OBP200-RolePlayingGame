@@ -2,7 +2,7 @@ using System.Data.SqlTypes;
 using System.Xml;
 
 namespace OBP200_RolePlayingGame;
-public abstract class Player: IIsDead
+public abstract class Player: IIsDead, IShowstatus
 {
     //private, public eller protected?
     public string Type { get; protected set; }
@@ -32,7 +32,7 @@ public abstract class Player: IIsDead
         Inventory = new List<string> { "Wooden Sword", "Cloth Armour" }; 
     }
     public Random Rnd = new Random();
-    public void ShowStatusPlayer()
+    public void ShowStatus()
     {
         Console.WriteLine($"Type: {Type}  | Health: {Health} / {Maxhealth} | Attack: {Attack} | Defence: {Defence} | Gold: {Gold} | XP: {Xp} | Level: {Level} | Potions: {Potions}");
         Console.Write("Väskans innehåll: ");

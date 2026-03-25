@@ -1,6 +1,6 @@
 namespace OBP200_RolePlayingGame;
 
-public class Enemy 
+public class Enemy: IShowstatus
 
 {
     public string Name { get; set; }
@@ -20,5 +20,10 @@ public class Enemy
         Defence = defence;
         XpReward = xpReward;
         GoldReward = goldReward;
+   }
+
+   public void ShowStatus()
+   {
+       Console.WriteLine($"En {Type} dyker upp! HP = {Health} | Attack = {Attack} | Defence = {Defence}");
    }
 }
