@@ -26,4 +26,5 @@ public class Enemy: IShowstatus
    {
        Console.WriteLine($"En {Type} dyker upp! HP = {Health} | Attack = {Attack} | Defence = {Defence}");
    }
+   
 }
