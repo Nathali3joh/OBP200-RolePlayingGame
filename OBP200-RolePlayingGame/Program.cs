@@ -270,54 +270,9 @@ class Program
     }
     static int UseClassSpecial(Enemy enemy, bool vsBoss)
     {
-        string type = player.Type.Trim();
-        int specialDamage; 
-
-        // Hantering av specialförmågor
-        if (type == "Warrior")
-        {
-            // Heavy Strike: hög skada men självskada
-            Console.WriteLine("Warrior använder Heavy Strike!");
-            specialDamage = Math.Max(2, player.Attack + 3 - enemy.Defence);
-            ApplyDamageToPlayer(2); // självskada
-        }
-        else if (type == "Mage")
-        {
-            // Fireball: stor skada, kostar guld
-            int gold = player.Gold;
-          
-            if (gold >= 3)
-            {
-                Console.WriteLine("Mage kastar Fireball!");
-                player.Gold = gold - 3;
-                specialDamage = Math.Max(3, player.Attack + 5 - (enemy.Defence / 2));
-            }
-            else
-            {
-                Console.WriteLine("Inte tillräckligt med guld för att kasta Fireball (kostar 3).");
-                specialDamage = 0;
-            }
-        }
-        else if (type == "Rouge")
-        {
-            // Backstab: chans att ignorera försvar, hög risk/hög belöning
-            if (Rng.NextDouble() < 0.5)
-            {
-                Console.WriteLine("Rogue utför en lyckad Backstab!");
-                specialDamage = Math.Max(4, player.Attack + 6);
-            }
-            else
-            {
-                Console.WriteLine("Backstab misslyckades!");
-                specialDamage = 1;
-            }
-        }
-        else
-        {
-            specialDamage = 0;
-        }
-
-        // Dämpa skada mot bossen
+       int specialDamage = player.SpecialAttack(enemy);
+        
+       // Dämpa skada mot bossen
         if (vsBoss)
         {
             specialDamage = (int)Math.Round(specialDamage * 0.8);
