@@ -4,7 +4,7 @@ public class Enemy: IShowstatus,  ITakeDamage
 { 
     public string Name { get; private set; }
    public string Type { get;  private set; }
-   public int Health  { get; set; }
+   public int Health  { get; private set; }
    public int Attack   { get; set; }
    public int Defence  { get; set; } 
    public int XpReward { get; private set; } 
@@ -12,7 +12,7 @@ public class Enemy: IShowstatus,  ITakeDamage
     
    public Enemy(string name, string type, int health, int attack, int defence,int xpReward, int goldReward )
    {
-       Name = name;
+        Name = name;
         Type = type;
         Health = health;
         Attack = attack;
