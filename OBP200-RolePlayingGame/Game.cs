@@ -97,9 +97,7 @@ class Game
 
         Console.WriteLine($"Välkommen, {name} the {player.Type}!"); 
         player.ShowStatus();
-        
     }
-
     static void RunGameLoop()
     {
         while (true)
