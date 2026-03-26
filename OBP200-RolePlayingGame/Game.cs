@@ -1,7 +1,7 @@
 ﻿using System.Text;
 
 namespace OBP200_RolePlayingGame;
-class Program
+class Game
 {
     // ======= Globalt tillstånd  =======
     
@@ -17,7 +17,7 @@ class Program
     static int CurrentRoomIndex = 0;
 
     // Random
-   public static Random Rng = new Random();
+  public static Random Rng = new Random();
 
     // ======= Main =======
     static void Main(string[] args)
@@ -184,13 +184,13 @@ class Program
             if (battleChoice == "A")
             {
                 int damage = player.CalculatePlayerDamage(enemy); 
-                enemy.Health -= damage;
+                enemy.TakeDamage(damage);
                 Console.WriteLine($"Du slog {enemy.Name} för {damage} skada.");
             }
             else if (battleChoice == "X")
             {
                 int special = UseClassSpecial(enemy,  isBoss);
-                enemy.Health -= special;
+                enemy.TakeDamage(special);
                 Console.WriteLine($"Special! {enemy.Name} tar {special} skada.");
             }
             else if (battleChoice == "P")
@@ -217,8 +217,8 @@ class Program
             if (enemy.Health <= 0) break; 
 
             // Fiendens tur
-            int enemyDamage = CalculateEnemyDamage(enemy);
-            ApplyDamageToPlayer(enemyDamage);
+            int enemyDamage = enemy.CalculateEnemyDamage(player);
+            player.TakeDamage(enemyDamage);
             Console.WriteLine($"{enemy.Name} anfaller och gör {enemyDamage} skada!");
         }
 
@@ -277,38 +277,19 @@ class Program
         {
             specialDamage = (int)Math.Round(specialDamage * 0.8);
         }
-
         return Math.Max(0, specialDamage);
-    }
-
-    static int CalculateEnemyDamage(Enemy enemy)
-    {
-        int roll = Rng.Next(0, 3);
-        int damage = Math.Max(1, enemy.Attack - (player.Defence / 2)) + roll;
-
-        // Liten chans till "glancing blow" (minskad skada)
-        if (Rng.NextDouble() < 0.1) damage = Math.Max(1, damage - 2);
-
-        return damage;
-    }
-    static void ApplyDamageToPlayer(int damage)
-    {
-        player.TakeDamage(damage);
-     
     }
     static void AddPlayerXp(int amount)
     { 
         int xp = Math.Max(0, amount);
         player.Xp += xp;
         MaybeLevelUp();
-    }
-
+    } 
     static void AddPlayerGold(int amount)
     { 
         int gold = Math.Max(0, amount);
         player.Gold  += gold;
     }
-
     static void MaybeLevelUp()
     {
         // Nivåtrösklar
@@ -322,7 +303,6 @@ class Program
             Console.WriteLine($"Du når nivå {level + 1}! Värden ökade och HP återställd.");
         }
     }
-
     static void MaybeDropLoot(Enemy enemy)
     {
         // Enkel loot-regel
@@ -413,20 +393,6 @@ class Program
             Console.WriteLine("Du har inte råd.");
         }
     }
-// ======= Hjälpmetoder =======
-
-   /* static int ParseInt(string s, int fallback)
-    {
-        try
-        {
-            int value = Convert.ToInt32(s);
-            return value;
-        }
-        catch (Exception e)
-        {
-            return fallback;
-        }
-    }*/ 
 }
         
     
