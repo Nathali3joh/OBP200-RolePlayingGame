@@ -3,7 +3,7 @@ using System.Xml;
 
 namespace OBP200_RolePlayingGame;
 
-public abstract class Player : IIsDead, IShowstatus
+public abstract class Player : IAlive, IShowstatus, ITakeDamage
 {
     //private, public eller protected?
     public string Type { get; }
@@ -104,7 +104,7 @@ public abstract class Player : IIsDead, IShowstatus
         Gold += count * 5;
         Console.WriteLine($"Du säljer {count} st Minor Gem för {count * 5} guld.");
     }
-    public void TakeDamage (int damage)
+    public void TakeDamage(int damage )
     {
         _health -= Math.Max(0,damage);
        
