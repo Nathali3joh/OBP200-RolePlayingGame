@@ -40,6 +40,7 @@ public class Rouge : Player
 
     public override void LevelUp()
     {
+        Level++;
         MaxHealth += 5;
         Attack += 3;
         Defence += 1;

@@ -9,10 +9,11 @@ public class Mage : Player
     {  
         double chance = 0.35;
         return Rnd.NextDouble() < chance;
-    } 
+    }
+
     public override int CalculatePlayerDamage(Enemy enemy)
     {
-        return base.CalculatePlayerDamage(enemy) + 2 ;
+        return base.CalculatePlayerDamage(enemy) + 2;
     }
 
     public override int SpecialAttack(Enemy enemy)
@@ -36,6 +37,7 @@ public class Mage : Player
     } 
     public override void LevelUp()
     {
+        Level++;
         MaxHealth += 4;
         Attack += 4;
         Defence += 2;

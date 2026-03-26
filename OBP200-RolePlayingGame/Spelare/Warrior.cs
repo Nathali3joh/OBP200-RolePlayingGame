@@ -10,13 +10,16 @@ public class Warrior : Player
        double chance = 0.25;
        return Rnd.NextDouble() < chance;
    }
-   public override int CalculatePlayerDamage(Enemy enemy)
-   {
-      return base.CalculatePlayerDamage(enemy) + 1;
-   }
 
-   public override int SpecialAttack(Enemy enemy)
-   { // Heavy Strike: hög skada men självskada
+    public override int CalculatePlayerDamage(Enemy enemy)
+    {
+        return base.CalculatePlayerDamage(enemy) + 1;
+    }
+
+    public override int SpecialAttack(Enemy enemy)
+   {
+        // Heavy Strike: hög skada men självskada
+       
            Console.WriteLine("Warrior använder Heavy Strike!");
            int specialDamage = Math.Max(2, Attack + 3 - enemy.Defence);
            TakeDamage(2);// självskada
@@ -27,6 +30,7 @@ public class Warrior : Player
 
    public override void LevelUp()
    {
+       Level++;
        MaxHealth += 6;
        Attack += 2;
        Defence += 2;

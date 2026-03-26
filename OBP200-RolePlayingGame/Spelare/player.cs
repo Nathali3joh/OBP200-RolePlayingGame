@@ -13,7 +13,7 @@ public abstract class Player : IAlive, IShowstatus, ITakeDamage
     public int Defence { get;set; }
     public int Gold { get;set ; }
     public int Xp { get; set; }
-    public int Level { get; set; }
+    protected int Level { get; set; }
     public int Potions { get; set; }
     public List<string> Inventory {get ; set;  }
 
@@ -108,6 +108,16 @@ public abstract class Player : IAlive, IShowstatus, ITakeDamage
     {
         _health -= Math.Max(0,damage);
        
+    }
+    public void MaybeLevelUp()
+    { 
+        int nextThreshold = Level == 1 ? 10 : (Level == 2 ? 25 : (Level == 3 ? 45 : Level * 20));
+
+        if (Xp >= nextThreshold)
+        {
+            Console.WriteLine($"Du når nivå {Level + 1}! Värden ökade och HP återställd.");
+            LevelUp();
+        }
     }
 }
         
