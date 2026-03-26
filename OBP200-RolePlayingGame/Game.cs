@@ -1,0 +1,380 @@
+﻿using System.Text;
+
+namespace OBP200_RolePlayingGame;
+class Game
+{
+    // ======= Globalt tillstånd  =======
+    
+    private static Player player;
+   
+    // Rum: [type, label]
+    // types: battle, treasure, shop, rest, boss
+    static List<string[]> Rooms = new List<string[]>();
+    
+    static List<Enemy> enemies = [];
+   
+    // Status för kartan
+    static int CurrentRoomIndex = 0;
+
+    // Random
+  public static Random Rng = new Random();
+
+    // ======= Main =======
+    static void Main(string[] args)
+    {
+        Console.OutputEncoding = Encoding.UTF8;
+        InitEnemyTemplates();
+        while (true)
+        {
+            ShowMainMenu();
+            Console.Write("Välj: ");
+            var choice = (Console.ReadLine() ?? "").Trim();
+
+            if (choice == "1")
+            {
+                StartNewGame();
+                RunGameLoop();
+            }
+            else if (choice == "2")
+            {
+                Console.WriteLine("Avslutar...");
+                return;
+            }
+            else
+            {
+                Console.WriteLine("Ogiltigt val.");
+            }
+
+            Console.WriteLine();
+        }
+    }
+
+    // ======= Meny & Init =======
+    static void ShowMainMenu()
+    {
+        Console.WriteLine("=== Text-RPG ===");
+        Console.WriteLine("1. Nytt spel");
+        Console.WriteLine("2. Avsluta");
+    }
+    static void StartNewGame()
+    {
+        
+        Console.Write("Ange namn: ");
+        var name = (Console.ReadLine() ?? "").Trim();
+        if (string.IsNullOrWhiteSpace(name)) name = "Namnlös";
+        
+
+        Console.WriteLine("Välj klass: 1) Warrior  2) Mage  3) Rogue");
+        Console.Write("Val: ");
+        int choice = Convert.ToInt32(Console.ReadLine());
+
+        switch (choice)
+        {
+            case 1: player = new Warrior();
+               break;
+            
+            case 2: player = new Mage();
+                break;
+            
+            case 3: player = new Rouge();
+                break;
+            
+            default: player = new Warrior();
+                break;
+        }
+        
+        // Initiera karta (linjärt äventyr)
+        Rooms.Clear();
+        Rooms.Add(new[] { "battle", "Skogsstig" });
+        Rooms.Add(new[] { "treasure", "Gammal kista" });
+        Rooms.Add(new[] { "shop", "Vandrande köpman" });
+        Rooms.Add(new[] { "battle", "Grottans mynning" });
+        Rooms.Add(new[] { "rest", "Lägereld" });
+        Rooms.Add(new[] { "battle", "Grottans djup" });
+        Rooms.Add(new[] { "boss", "Urdraken" });
+
+        CurrentRoomIndex = 0;
+
+        Console.WriteLine($"Välkommen, {name} the {player.Type}!"); 
+        player.ShowStatus();
+    }
+    static void RunGameLoop()
+    {
+        while (true)
+        {
+            var room = Rooms[CurrentRoomIndex];
+            Console.WriteLine($"--- Rum {CurrentRoomIndex + 1}/{Rooms.Count}: {room[1]} ({room[0]}) ---");
+
+            bool continueAdventure = EnterRoom(room[0]);
+            
+            if (player.IsDead())
+            {
+                Console.WriteLine("Du har stupat... Spelet över.");
+                break;
+            }
+            
+            if (!continueAdventure)
+            {
+                Console.WriteLine("Du lämnar äventyret för nu.");
+                break;
+            }
+
+            CurrentRoomIndex++;
+            
+            if (CurrentRoomIndex >= Rooms.Count)
+            {
+                Console.WriteLine();
+                Console.WriteLine("Du har klarat äventyret!");
+                break;
+            }
+            
+            Console.WriteLine();
+            Console.WriteLine("[C] Fortsätt     [Q] Avsluta till huvudmeny");
+            Console.Write("Val: ");
+            var post = (Console.ReadLine() ?? "").Trim().ToUpperInvariant();
+
+            if (post == "Q")
+            {
+                Console.WriteLine("Tillbaka till huvudmenyn.");
+                break;
+            }
+            Console.WriteLine();
+        }
+    }
+    // ======= Rumshantering =======
+    static bool EnterRoom(string type)
+    {
+        switch ((type ?? "battle").Trim())
+        {
+            case "battle":
+                return DoBattle(isBoss: false);
+            case "boss":
+                return DoBattle(isBoss: true);
+            case "treasure":
+                return DoTreasure();
+            case "shop":
+                return DoShop();
+            case "rest": player.DoRest();
+                return true; 
+            default:
+                Console.WriteLine("Du vandrar vidare...");
+                return true;
+        }
+    }
+
+    // ======= Strid =======
+    static bool DoBattle(bool isBoss)
+    {
+        var enemy = GenerateEnemy(isBoss);
+        enemy.ShowStatus();
+
+        while (enemy.Health > 0 && !player.IsDead())
+        {
+            Console.WriteLine();
+            player.ShowStatus(); 
+            Console.WriteLine($"Fiende: {enemy.Name} HP = {enemy.Health}");
+            Console.WriteLine("[A] Attack   [X] Special   [P] Dryck   [R] Fly");
+            if (isBoss) Console.WriteLine("(Du kan inte fly från en boss!)");
+            Console.Write("Val: ");
+
+            var battleChoice  = (Console.ReadLine() ?? "").Trim().ToUpperInvariant();
+
+            if (battleChoice == "A")
+            {
+                int damage = player.CalculatePlayerDamage(enemy); 
+                enemy.TakeDamage(damage);
+                Console.WriteLine($"Du slog {enemy.Name} för {damage} skada.");
+            }
+            else if (battleChoice == "X")
+            {
+                int special = UseClassSpecial(enemy,  isBoss);
+                enemy.TakeDamage(special);
+                Console.WriteLine($"Special! {enemy.Name} tar {special} skada.");
+            }
+            else if (battleChoice == "P")
+            {
+                player.UsePotion();
+            }
+            else if (battleChoice == "R" && !isBoss)
+            {
+                if ( player.TryRunAway())
+                {
+                    Console.WriteLine("Du flydde!");
+                    return true; // fortsätt äventyr
+                }
+                else
+                {
+                    Console.WriteLine("Misslyckad flykt!");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Du tvekar...");
+            }
+
+            if (enemy.Health <= 0) break; 
+
+            // Fiendens tur
+            int enemyDamage = enemy.CalculateEnemyDamage(player);
+            player.TakeDamage(enemyDamage);
+            Console.WriteLine($"{enemy.Name} anfaller och gör {enemyDamage} skada!");
+        }
+
+        if (player.IsDead())
+        {
+            return false; // avsluta äventyr
+        }
+
+        // Vinstrapporter, XP, guld, loot
+        AddPlayerXp(enemy.XpReward);
+        AddPlayerGold(enemy.GoldReward);
+
+        Console.WriteLine($"Seger! + {enemy.XpReward} XP, + {enemy.GoldReward} guld.");
+        MaybeDropLoot(enemy);
+        
+        return true;
+    } 
+    static Enemy GenerateEnemy(bool isBoss)
+    {
+        if (isBoss)
+        {
+            Enemy enemy = new Boss();
+            return enemy;
+        }
+        {
+            // Slumpa bland templates
+            var enemytemplate = enemies[Rng.Next(enemies.Count)];
+
+           // Slmumpmässig justering av stats
+           int hp = enemytemplate.Health + Rng.Next(-1,3);
+           int attack = enemytemplate.Attack  + Rng.Next(0,2);
+           int defence = enemytemplate.Defence + Rng.Next(0,2);
+           int xp = enemytemplate.XpReward + Rng.Next(0,3);
+           int gold = enemytemplate.GoldReward + Rng.Next(0,3);
+           
+           return new Enemy(enemytemplate.Name,enemytemplate.Type, hp, attack, defence, xp, gold);
+              
+        }
+    }
+    static void InitEnemyTemplates() 
+    {
+        enemies.Clear();
+        enemies.Add(new Enemy("Beast", "Vildsvin", 18, 4, 1, 6, 4));
+        enemies.Add(new Enemy("Undead", "Skelett", 20, 5, 2, 7, 5));
+        enemies.Add(new Enemy("Bandit", "Bandit", 16, 6, 1, 8, 6));
+        enemies.Add(new Enemy("Slime", "Geleslem", 14, 3, 0, 5, 3));
+
+    }
+    static int UseClassSpecial(Enemy enemy, bool vsBoss)
+    {
+       int specialDamage = player.SpecialAttack(enemy);
+        
+       // Dämpa skada mot bossen
+        if (vsBoss)
+        {
+            specialDamage = (int)Math.Round(specialDamage * 0.8);
+        }
+        return Math.Max(0, specialDamage);
+    }
+    static void AddPlayerXp(int amount)
+    { 
+        int xp = Math.Max(0, amount);
+        player.Xp += xp;
+        player.MaybeLevelUp();
+    } 
+    static void AddPlayerGold(int amount)
+    { 
+        int gold = Math.Max(0, amount);
+        player.Gold  += gold;
+    }
+    static void MaybeDropLoot(Enemy enemy)
+    {
+        // Enkel loot-regel
+        if (Rng.NextDouble() < 0.35)
+        {
+            string item = "Minor Gem";
+            if (enemy.Name.Contains("Urdraken")) item = "Dragon Scale";
+            
+            player.Inventory.Add(item);
+
+            Console.WriteLine($"Föremål hittat: {item} (lagt i din väska)");
+        }
+    }
+    // ======= Rumshändelser =======
+    static bool DoTreasure()
+    {
+        Console.WriteLine("Du hittar en gammal kista...");
+        if (Rng.NextDouble() < 0.5)
+        {
+            int gold = Rng.Next(8, 15);
+            AddPlayerGold(gold);
+            Console.WriteLine($"Kistan innehåller {gold} guld!");  
+        }
+        else
+        {
+            var items = new [] { "Iron Dagger", "Oak Staff", "Leather Vest", "Healing Herb" };
+            string found = items[Rng.Next(items.Length)];
+            player.Inventory.Add(found);
+            Console.WriteLine($"Du plockar upp: {found}");
+        }
+        return true;
+    } 
+    static bool DoShop()
+    {
+        Console.WriteLine("En vandrande köpman erbjuder sina varor:");
+        while (true)
+        {
+            Console.WriteLine($"Guld: {player.Gold} | Drycker: {player.Potions}");
+            Console.WriteLine("1) Köp dryck (10 guld)");
+            Console.WriteLine("2) Köp vapen (+2 ATTACK) (25 guld)");
+            Console.WriteLine("3) Köp rustning (+2 DEFENCE) (25 guld)");
+            Console.WriteLine("4) Sälj alla 'Minor Gem' (+5 guld/st)");
+            Console.WriteLine("5) Lämna butiken");
+            Console.Write("Val: ");
+            var val = (Console.ReadLine() ?? "").Trim();
+
+            if (val == "1")
+            {
+               TryBuy( 10, () => player.Potions += 1, "Du köper en dryck");
+            }
+            else if (val == "2")
+            {
+                TryBuy(25, () => player.Attack += 2, "Du köper ett bättre vapen");
+            }
+            else if (val == "3")
+            {
+                TryBuy(25, () => player.Defence += 3, "Du köper bättre rustning");
+            }
+            else if (val == "4")
+            {
+                player.SellMinorGems();
+            }
+            else if (val == "5")
+            {
+                Console.WriteLine("Du säger adjö till köpmannen.");
+                break;
+            }
+            else
+            {
+                Console.WriteLine("Köpmannen förstår inte ditt val.");
+            }
+        }
+        return true;
+    } 
+    static void TryBuy(int  cost, Action apply, string successMsg)
+    {
+        int gold = player.Gold;
+        if (gold >= cost)
+        {
+            player.Gold = (gold - cost);
+            apply();
+            Console.WriteLine(successMsg);
+        }
+        else
+        {
+            Console.WriteLine("Du har inte råd.");
+        }
+    }
+}
+        
+    
