@@ -281,25 +281,12 @@ class Game
     { 
         int xp = Math.Max(0, amount);
         player.Xp += xp;
-        MaybeLevelUp();
+        player.MaybeLevelUp();
     } 
     static void AddPlayerGold(int amount)
     { 
         int gold = Math.Max(0, amount);
         player.Gold  += gold;
-    }
-    static void MaybeLevelUp()
-    {
-        // Nivåtrösklar
-        int xp = player.Xp;
-        int level = player.Level;
-        int nextThreshold = level == 1 ? 10 : (level == 2 ? 25 : (level == 3 ? 45 : level * 20));
-
-        if (xp >= nextThreshold)
-        {
-            player.LevelUp();
-            Console.WriteLine($"Du når nivå {level + 1}! Värden ökade och HP återställd.");
-        }
     }
     static void MaybeDropLoot(Enemy enemy)
     {
@@ -314,7 +301,6 @@ class Game
             Console.WriteLine($"Föremål hittat: {item} (lagt i din väska)");
         }
     }
-
     // ======= Rumshändelser =======
     static bool DoTreasure()
     {
