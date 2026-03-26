@@ -241,7 +241,6 @@ class Game
             Enemy enemy = new Boss();
             return enemy;
         }
-        else 
         {
             // Slumpa bland templates
             var enemytemplate = enemies[Rng.Next(enemies.Count)];
@@ -361,8 +360,7 @@ class Game
             }
         }
         return true;
-    }
-
+    } 
     static void TryBuy(int  cost, Action apply, string successMsg)
     {
         int gold = player.Gold;
