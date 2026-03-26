@@ -1,6 +1,6 @@
 namespace OBP200_RolePlayingGame;
 
-public interface IIsDead
+public interface IAlive
 {
     public bool IsDead();
 }
